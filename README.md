@@ -395,7 +395,7 @@ The library throws the following errors:
 - **`YoutubeTranscriptDisabledError`**: Transcripts are disabled for the video. Properties: `videoId`.
 - **`YoutubeTranscriptNotAvailableError`**: No transcript is available for the video. Properties: `videoId`.
 - **`YoutubeTranscriptNotAvailableLanguageError`**: The transcript is not available in the specified language. Properties: `videoId`, `lang`, `availableLangs`.
-- **`YoutubeTranscriptTooManyRequestError`**: YouTube is rate-limiting requests from your IP.
+- **`YoutubeTranscriptTooManyRequestError`**: YouTube is rate-limiting requests from your IP, or asking it to confirm it is not a bot (common on cloud servers).
 - **`YoutubeTranscriptInvalidVideoIdError`**: The provided video ID or URL is invalid.
 - **`YoutubeTranscriptInvalidLangError`**: The provided language code is not a valid BCP 47 code. Properties: `lang`.
 
