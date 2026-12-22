@@ -312,7 +312,7 @@ describe('YoutubeTranscript Error Handling', () => {
     );
   });
 
-  it('should throw YoutubeTranscriptTooManyRequestError when YouTube asks to confirm you are not a bot', async () => {
+  it('should throw YoutubeTranscriptTooManyRequestError on a bot check', async () => {
     mockWatchPage();
     mockPlayer({
       playabilityStatus: {
@@ -327,7 +327,7 @@ describe('YoutubeTranscript Error Handling', () => {
     );
   });
 
-  it('should keep YoutubeTranscriptNotAvailableError when sign-in is required for age', async () => {
+  it('should keep YoutubeTranscriptNotAvailableError on an age check', async () => {
     mockWatchPage();
     mockPlayer({
       playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm your age' },
