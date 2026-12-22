@@ -80,6 +80,9 @@ export class YoutubeTranscript {
     );
 
     if (!videoPageResponse.ok) {
+      if (videoPageResponse.status === 429) {
+        throw new YoutubeTranscriptTooManyRequestError();
+      }
       throw new YoutubeTranscriptVideoUnavailableError(identifier);
     }
 
@@ -132,6 +135,9 @@ export class YoutubeTranscript {
     );
 
     if (!playerRes.ok) {
+      if (playerRes.status === 429) {
+        throw new YoutubeTranscriptTooManyRequestError();
+      }
       throw new YoutubeTranscriptVideoUnavailableError(identifier);
     }
 
