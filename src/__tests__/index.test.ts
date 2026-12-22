@@ -14,7 +14,7 @@ import {
   YoutubeTranscriptVideoUnavailableError,
 } from '../errors';
 import { retrieveVideoId } from '../utils';
-import { CacheStrategy, TranscriptResult } from '../types';
+import { CacheStrategy, InnertubePlayerResponse, TranscriptResult } from '../types';
 
 const fixturesDir = path.join(process.cwd(), 'src', '__tests__', 'fixtures');
 
@@ -74,6 +74,18 @@ describe('YoutubeTranscript', () => {
       { text: 'Hello world', duration: 1.5, offset: 0, lang: 'en' },
       { text: 'Second line', duration: 2.0, offset: 1.5, lang: 'en' },
     ]);
+  });
+
+  it('should use a top-level playerCaptionsTracklistRenderer when captions is missing', async () => {
+    const { captions, ...rest } = loadJsonFixture('player-success.json') as InnertubePlayerResponse;
+    mockWatchPage();
+    mockPlayer({ ...rest, ...captions });
+    mockTranscript();
+
+    const transcriptFetcher = new YoutubeTranscript();
+    const transcript = await transcriptFetcher.fetchTranscript(VIDEO_ID);
+
+    expect(transcript[0]).toEqual({ text: 'Hello world', duration: 1.5, offset: 0, lang: 'en' });
   });
 
   it('should decode XML entities in transcript text', async () => {
