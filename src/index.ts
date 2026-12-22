@@ -151,8 +151,8 @@ export class YoutubeTranscript {
 
     const isPlayableOk = playerJson.playabilityStatus?.status === 'OK';
 
-    // If `captions` is entirely missing, treat as "not available"
-    if (!playerJson.captions || !tracklist) {
+    // If there is no caption tracklist in either location, treat as "not available"
+    if (!tracklist) {
       // If video is playable but captions aren't provided, treat as "disabled"
       if (isPlayableOk) {
         throw new YoutubeTranscriptDisabledError(identifier);
@@ -161,7 +161,7 @@ export class YoutubeTranscript {
       throw new YoutubeTranscriptNotAvailableError(identifier);
     }
 
-    // If `captions` exists but there are zero tracks, treat as "disabled"
+    // If a tracklist exists but there are zero tracks, treat as "disabled"
     if (!Array.isArray(tracks) || tracks.length === 0) {
       throw new YoutubeTranscriptDisabledError(identifier);
     }
