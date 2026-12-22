@@ -76,7 +76,7 @@ describe('YoutubeTranscript', () => {
     ]);
   });
 
-  it('should use a top-level playerCaptionsTracklistRenderer when captions is missing', async () => {
+  it('should use a top-level caption tracklist when captions is missing', async () => {
     const { captions, ...rest } = loadJsonFixture('player-success.json') as InnertubePlayerResponse;
     mockWatchPage();
     mockPlayer({ ...rest, ...captions });
