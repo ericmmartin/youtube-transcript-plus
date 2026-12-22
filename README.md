@@ -271,6 +271,7 @@ import {
   YoutubeTranscriptNotAvailableError,
   YoutubeTranscriptNotAvailableLanguageError,
   YoutubeTranscriptInvalidLangError,
+  YoutubeTranscriptTooManyRequestError,
 } from 'youtube-transcript-plus';
 
 fetchTranscript('videoId_or_URL')
@@ -286,6 +287,8 @@ fetchTranscript('videoId_or_URL')
       console.error('Language not available:', error.lang, error.availableLangs);
     } else if (error instanceof YoutubeTranscriptInvalidLangError) {
       console.error('Invalid language code:', error.lang);
+    } else if (error instanceof YoutubeTranscriptTooManyRequestError) {
+      console.error('YouTube is blocking or rate-limiting this IP:', error.message);
     } else {
       console.error('An unexpected error occurred:', error.message);
     }
