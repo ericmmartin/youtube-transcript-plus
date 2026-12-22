@@ -331,6 +331,25 @@ describe('YoutubeTranscript Error Handling', () => {
     );
   });
 
+  it('should throw YoutubeTranscriptTooManyRequestError when watch page returns 429', async () => {
+    nock('https://www.youtube.com').get('/watch').query({ v: VIDEO_ID }).reply(429);
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptTooManyRequestError,
+    );
+  });
+
+  it('should throw YoutubeTranscriptTooManyRequestError when player endpoint returns 429', async () => {
+    mockWatchPage();
+    nock('https://www.youtube.com').post('/youtubei/v1/player').query({ key: API_KEY }).reply(429);
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptTooManyRequestError,
+    );
+  });
+
   it('should throw YoutubeTranscriptTooManyRequestError when transcript fetch returns 429', async () => {
     mockWatchPage();
     mockPlayer(loadJsonFixture('player-success.json'));
