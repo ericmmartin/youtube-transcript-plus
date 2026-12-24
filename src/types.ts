@@ -132,7 +132,7 @@ export interface CaptionTrackInfo {
 
 /** Shape of the Innertube player JSON response (relevant subset). */
 export interface InnertubePlayerResponse {
-  playabilityStatus?: { status?: string };
+  playabilityStatus?: { status?: string; reason?: string };
   videoDetails?: {
     videoId?: string;
     title?: string;

@@ -324,6 +324,45 @@ describe('YoutubeTranscript Error Handling', () => {
     );
   });
 
+  it('should throw YoutubeTranscriptTooManyRequestError on a bot check', async () => {
+    mockWatchPage();
+    mockPlayer({
+      playabilityStatus: {
+        status: 'LOGIN_REQUIRED',
+        reason: 'Sign in to confirm you\u2019re not a bot',
+      },
+    });
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptTooManyRequestError,
+    );
+  });
+
+  it('should not take "both" for a bot check', async () => {
+    mockWatchPage();
+    mockPlayer({
+      playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Both accounts must sign in' },
+    });
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptNotAvailableError,
+    );
+  });
+
+  it('should keep YoutubeTranscriptNotAvailableError on an age check', async () => {
+    mockWatchPage();
+    mockPlayer({
+      playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm your age' },
+    });
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptNotAvailableError,
+    );
+  });
+
   it('should throw YoutubeTranscriptVideoUnavailableError when watch page returns non-OK', async () => {
     nock('https://www.youtube.com').get('/watch').query({ v: VIDEO_ID }).reply(404);
 

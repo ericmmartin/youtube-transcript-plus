@@ -149,7 +149,14 @@ export class YoutubeTranscript {
 
     const tracks = tracklist?.captionTracks;
 
-    const isPlayableOk = playerJson.playabilityStatus?.status === 'OK';
+    const { status, reason } = playerJson.playabilityStatus ?? {};
+    // Blocked IPs get "Sign in to confirm you're not a bot" and no captions. Age-restricted videos
+    // are LOGIN_REQUIRED too, so check the reason.
+    if (status === 'LOGIN_REQUIRED' && /\b(ro)?bot\b/i.test(reason ?? '')) {
+      throw new YoutubeTranscriptTooManyRequestError();
+    }
+
+    const isPlayableOk = status === 'OK';
 
     // If there is no caption tracklist in either location, treat as "not available"
     if (!tracklist) {

@@ -271,6 +271,7 @@ import {
   YoutubeTranscriptNotAvailableError,
   YoutubeTranscriptNotAvailableLanguageError,
   YoutubeTranscriptInvalidLangError,
+  YoutubeTranscriptTooManyRequestError,
 } from 'youtube-transcript-plus';
 
 fetchTranscript('videoId_or_URL')
@@ -286,6 +287,8 @@ fetchTranscript('videoId_or_URL')
       console.error('Language not available:', error.lang, error.availableLangs);
     } else if (error instanceof YoutubeTranscriptInvalidLangError) {
       console.error('Invalid language code:', error.lang);
+    } else if (error instanceof YoutubeTranscriptTooManyRequestError) {
+      console.error('YouTube is blocking or rate-limiting this IP:', error.message);
     } else {
       console.error('An unexpected error occurred:', error.message);
     }
@@ -395,7 +398,7 @@ The library throws the following errors:
 - **`YoutubeTranscriptDisabledError`**: Transcripts are disabled for the video. Properties: `videoId`.
 - **`YoutubeTranscriptNotAvailableError`**: No transcript is available for the video. Properties: `videoId`.
 - **`YoutubeTranscriptNotAvailableLanguageError`**: The transcript is not available in the specified language. Properties: `videoId`, `lang`, `availableLangs`.
-- **`YoutubeTranscriptTooManyRequestError`**: YouTube is rate-limiting requests from your IP.
+- **`YoutubeTranscriptTooManyRequestError`**: YouTube is rate-limiting requests from your IP, or asking it to confirm it is not a bot (common on cloud servers).
 - **`YoutubeTranscriptInvalidVideoIdError`**: The provided video ID or URL is invalid.
 - **`YoutubeTranscriptInvalidLangError`**: The provided language code is not a valid BCP 47 code. Properties: `lang`.
 
