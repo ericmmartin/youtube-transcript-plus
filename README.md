@@ -402,6 +402,10 @@ The library throws the following errors:
 - **`YoutubeTranscriptInvalidVideoIdError`**: The provided video ID or URL is invalid.
 - **`YoutubeTranscriptInvalidLangError`**: The provided language code is not a valid BCP 47 code. Properties: `lang`.
 
+## Changelog
+
+See [GitHub Releases](https://github.com/ericmmartin/youtube-transcript-plus/releases) for the changes in each version.
+
 ## Supply Chain
 
 Releases are published to npm from a GitHub Actions workflow with
