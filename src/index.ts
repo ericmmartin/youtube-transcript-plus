@@ -146,7 +146,7 @@ export class YoutubeTranscript {
     const { status, reason } = playerJson.playabilityStatus ?? {};
     // Blocked IPs get "Sign in to confirm you're not a bot" and no captions. Age-restricted videos
     // are LOGIN_REQUIRED too, so check the reason.
-    if (status === 'LOGIN_REQUIRED' && /bot/i.test(reason ?? '')) {
+    if (status === 'LOGIN_REQUIRED' && /\b(ro)?bot\b/i.test(reason ?? '')) {
       throw new YoutubeTranscriptTooManyRequestError();
     }
 

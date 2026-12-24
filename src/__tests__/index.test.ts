@@ -327,6 +327,18 @@ describe('YoutubeTranscript Error Handling', () => {
     );
   });
 
+  it('should not take "both" for a bot check', async () => {
+    mockWatchPage();
+    mockPlayer({
+      playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Both accounts must sign in' },
+    });
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptNotAvailableError,
+    );
+  });
+
   it('should keep YoutubeTranscriptNotAvailableError on an age check', async () => {
     mockWatchPage();
     mockPlayer({
