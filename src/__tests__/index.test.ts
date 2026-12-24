@@ -14,7 +14,7 @@ import {
   YoutubeTranscriptVideoUnavailableError,
 } from '../errors';
 import { retrieveVideoId } from '../utils';
-import { CacheStrategy, TranscriptResult } from '../types';
+import { CacheStrategy, InnertubePlayerResponse, TranscriptResult } from '../types';
 
 const fixturesDir = path.join(process.cwd(), 'src', '__tests__', 'fixtures');
 
@@ -74,6 +74,18 @@ describe('YoutubeTranscript', () => {
       { text: 'Hello world', duration: 1.5, offset: 0, lang: 'en' },
       { text: 'Second line', duration: 2.0, offset: 1.5, lang: 'en' },
     ]);
+  });
+
+  it('should use a top-level caption tracklist when captions is missing', async () => {
+    const { captions, ...rest } = loadJsonFixture('player-success.json') as InnertubePlayerResponse;
+    mockWatchPage();
+    mockPlayer({ ...rest, ...captions });
+    mockTranscript();
+
+    const transcriptFetcher = new YoutubeTranscript();
+    const transcript = await transcriptFetcher.fetchTranscript(VIDEO_ID);
+
+    expect(transcript[0]).toEqual({ text: 'Hello world', duration: 1.5, offset: 0, lang: 'en' });
   });
 
   it('should decode XML entities in transcript text', async () => {
@@ -367,6 +379,25 @@ describe('YoutubeTranscript Error Handling', () => {
     const transcriptFetcher = new YoutubeTranscript();
     await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
       YoutubeTranscriptVideoUnavailableError,
+    );
+  });
+
+  it('should throw YoutubeTranscriptTooManyRequestError when watch page returns 429', async () => {
+    nock('https://www.youtube.com').get('/watch').query({ v: VIDEO_ID }).reply(429);
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptTooManyRequestError,
+    );
+  });
+
+  it('should throw YoutubeTranscriptTooManyRequestError when player endpoint returns 429', async () => {
+    mockWatchPage();
+    nock('https://www.youtube.com').post('/youtubei/v1/player').query({ key: API_KEY }).reply(429);
+
+    const transcriptFetcher = new YoutubeTranscript();
+    await expect(transcriptFetcher.fetchTranscript(VIDEO_ID)).rejects.toThrow(
+      YoutubeTranscriptTooManyRequestError,
     );
   });
 
