@@ -10,10 +10,16 @@ A Node.js library to fetch transcripts from YouTube videos. This package uses Yo
 
 ## Requirements
 
-- Node.js >= 20.0.0
+- Node.js >= 22.0.0
 
-> [!WARNING]
-> **Node.js 20 support is deprecated.** Node 20 reached end-of-life on April 30, 2026. It will be dropped in the next major release (v3.0.0), which will ship no earlier than January 1, 2027 and require Node.js >= 22. Until then, v2.x keeps working on Node 20.
+> [!IMPORTANT]
+> **v3.0.0 dropped Node.js 20**, which reached end-of-life on April 30, 2026. If you are still on Node 20, stay on v2:
+>
+> ```bash
+> npm install youtube-transcript-plus@2
+> ```
+>
+> v2 no longer receives fixes, including for changes on YouTube's side, so plan to upgrade Node. The minimum Node.js version is the only breaking change in v3; no code changes are needed.
 
 ## Installation
 
