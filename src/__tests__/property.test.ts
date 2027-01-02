@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { retrieveVideoId, decodeXmlEntities, validateLang } from '../utils';
 import { toSRT, toVTT, toPlainText } from '../formatters';
 import { YoutubeTranscriptInvalidVideoIdError, YoutubeTranscriptInvalidLangError } from '../errors';

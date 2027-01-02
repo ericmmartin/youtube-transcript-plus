@@ -5,7 +5,7 @@ are genuinely welcome — bug fixes, tests, docs, and new features all help.
 
 ## Getting started
 
-Requires Node.js >= 20. Node 20 support is deprecated and will be dropped in v3.0.0 (no earlier than January 2027); use Node 22 or later for development.
+The library supports Node.js >= 22.0.0, but some development tools need a newer 22.x, so use the latest Node 22 or 24 for development.
 
 ```bash
 git clone https://github.com/ericmmartin/youtube-transcript-plus.git
@@ -30,7 +30,7 @@ Before opening a pull request, please make sure all four of these pass:
 npm run lint && npm run typecheck && npm run build && npm test
 ```
 
-CI runs exactly these on Node 20.x, 22.x, and 24.x.
+CI runs exactly these on Node 22.x and 24.x.
 
 ## Project layout
 

@@ -2,7 +2,7 @@ import { fetchTranscript } from 'youtube-transcript-plus';
 import { fetch, ProxyAgent } from 'undici';
 
 // npm install undici youtube-transcript-plus
-// (on Node 20.18.1+, install undici@7 — undici 8 requires Node >= 22.19)
+// (undici 8 requires Node >= 22.19; on older 22.x, install undici@7)
 // Enter a valid proxy URL below
 const proxyUrl = 'YOUR_PROXY_URL';
 

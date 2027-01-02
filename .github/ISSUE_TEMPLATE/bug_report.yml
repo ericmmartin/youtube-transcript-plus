@@ -87,7 +87,7 @@ body:
     attributes:
       label: Checks
       options:
-        - label: I am using a supported Node.js version (>= 20)
+        - label: I am using a supported Node.js version (>= 22)
           required: true
         - label: I searched existing issues for a duplicate
           required: true
